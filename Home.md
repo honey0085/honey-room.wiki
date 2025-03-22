@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+void decimalToBinary(int n) {
+    if (n == 0) {
+        cout << "0";
+        return;
+    }
+    
+    string binary = ""; // 2진수를 저장할 문자열
+
+    while (n > 0) {
+        binary = to_string(n % 2) + binary; // 나머지(0 또는 1)을 앞에 추가
+        n = n / 2; // n을 2로 나누기
+    }
+
+    cout << binary; // 최종 2진수 출력
+}
+
+int main() {
+    int number;
+    cout << "10진수를 입력하세요: ";
+    cin >> number;
+
+    cout << "2진수: ";
+    decimalToBinary(number);
+
+    return 0;
+}
